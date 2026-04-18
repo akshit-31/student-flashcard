@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Flashcard Registration</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 440px;
+    }
+    .logo {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .logo span {
+      font-size: 40px;
+    }
+    h2 {
+      text-align: center;
+      color: #3b5bdb;
+      margin-bottom: 4px;
+      font-size: 22px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #999;
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: #333;
+      font-size: 13px;
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s;
+      color: #333;
+    }
+    input:focus, select:focus {
+      border-color: #3b5bdb;
+      box-shadow: 0 0 0 3px rgba(59,91,219,0.1);
+    }
+    .file-input-wrapper {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    input[type="file"] {
+      padding: 8px;
+      background: #f8f9ff;
+      border: 1.5px dashed #b0bcf7;
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+    input[type="file"]:hover {
+      background: #eef0ff;
+    }
+    .optional-tag {
+      font-size: 11px;
+      color: #aaa;
+      font-weight: normal;
+      margin-left: 4px;
+    }
+    button {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #3b5bdb, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: opacity 0.2s, transform 0.1s;
+      margin-top: 4px;
+    }
+    button:hover { opacity: 0.92; transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+    .divider {
+      height: 1px;
+      background: #f0f0f0;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo"><span>🎓</span></div>
+    <h2>Student Flashcard</h2>
+    <p class="subtitle">Registration System</p>
+
+    <form action="/register" method="POST" enctype="multipart/form-data">
+
+      <label>Full Name</label>
+      <input type="text" name="name" placeholder="Apna poora naam likhein" required />
+
+      <label>Roll Number</label>
+      <input type="text" name="rollNo" placeholder="e.g. CS2024001" required />
+
+      <label>Course</label>
+      <select name="course" required>
+        <option value="">-- Course Select Karein --</option>
+        <option>B.Tech CSE</option>
+        <option>BCA</option>
+        <option>MCA</option>
+        <option>B.Sc IT</option>
+        <option>B.Com</option>
+        <option>MBA</option>
+      </select>
+
+      <label>Email Address</label>
+      <input type="email" name="email" placeholder="student@email.com" required />
+
+      <div class="divider"></div>
+
+      <label>Upload Photo <span class="optional-tag">(optional)</span></label>
+      <div class="file-input-wrapper">
+        <input type="file" name="photo" accept="image/*" />
+      </div>
+
+      <label>Upload Video <span class="optional-tag">(optional)</span></label>
+      <div class="file-input-wrapper">
+        <input type="file" name="video" accept="video/*" />
+      </div>
+
+      <button type="submit">🚀 Submit Registration</button>
+    </form>
+  </div>
+</body>
+</html>
